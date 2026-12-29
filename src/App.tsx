@@ -480,7 +480,7 @@ export default function App() {
       } catch {
         setMusicOn(false);
         alert(
-          "Add your own audio file as public/music.mp3 to enable the music player."
+          "Add your own audio file as public/music.mp3.mpeg to enable the music player."
         );
       }
     }
