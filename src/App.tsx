@@ -379,7 +379,7 @@ function DreamCard() {
           </div>
 
           <div className="dream-stamp">
-            DREAM EDITION · FICTIONAL KEEPSAKE
+            DREAM EDITION · MEMORY KEEPSAKE
           </div>
 
         </div>
@@ -508,7 +508,13 @@ export default function App() {
         <section className="cover-scene">
           <div className="desk-grain" />
 
-          <div className="cover-book" onClick={() => setOpened(true)}>
+         <div
+  className="cover-book"
+  onClick={() => {
+    setOpened(true);
+    void toggleMusic();
+  }}
+>
             <div className="book-pages-edge" />
             <div className="book-spine" />
 
