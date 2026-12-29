@@ -497,7 +497,12 @@ export default function App() {
 
   return (
     <main className="app">
-      <audio ref={audio} src="/music.mp3.mpeg" loop />
+      <audio
+  ref={audio}
+  src={`${import.meta.env.BASE_URL}music.mp3.mpeg`}
+  loop
+  preload="auto"
+/>
 
       {!opened ? (
         <section className="cover-scene">
