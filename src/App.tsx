@@ -497,7 +497,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <audio ref={audio} src="/music.mp3" loop />
+      <audio ref={audio} src="/music.mp3.mpeg" loop />
 
       {!opened ? (
         <section className="cover-scene">
