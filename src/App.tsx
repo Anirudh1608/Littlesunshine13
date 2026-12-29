@@ -512,7 +512,12 @@ export default function App() {
   className="cover-book"
   onClick={() => {
     setOpened(true);
-    void toggleMusic();
+   if (audio.current) {
+  audio.current.volume = 0.3;
+  audio.current.play()
+    .then(() => setMusicOn(true))
+    .catch((error) => console.log("Playback blocked:", error));
+}
   }}
 >
             <div className="book-pages-edge" />
