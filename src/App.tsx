@@ -510,15 +510,21 @@ export default function App() {
 
          <div
   className="cover-book"
-  onClick={() => {
-    setOpened(true);
-   if (audio.current) {
-  audio.current.volume = 0.3;
-  audio.current.play()
-    .then(() => setMusicOn(true))
-    .catch((error) => console.log("Playback blocked:", error));
-}
-  }}
+onClick={async () => {
+  setOpened(true);
+
+  const player = audio.current;
+  if (!player) return;
+
+  try {
+    player.volume = 0.3;
+    player.muted = false;
+    await player.play();
+    setMusicOn(true);
+  } catch (error) {
+    console.log("Music playback error:", error);
+  }
+}}
 >
             <div className="book-pages-edge" />
             <div className="book-spine" />
